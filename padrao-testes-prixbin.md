@@ -67,7 +67,7 @@ Para um cliente novo, pedir pelo card de aprovação. A nuvem só sai por **HTTP
 ### Os scripts
 
 Os quatro que rodam no GitHub (`a11y-paginas.js`, `seo-paginas.js`, `extras-paginas.js`, `servidor.js`, mais o
-`capturas.js`) moram em **`PrixBin14/qualidade-prixbin/scripts/`** e são mantidos lá — nunca em cópia dentro
+`capturas.js`) moram em **`prixebin/prixbin-qualidade/scripts/`** e são mantidos lá — nunca em cópia dentro
 do repositório de um site. Os de sondagem (`.sh`) continuam rodando à mão.
 
 | Script | O que faz | Exemplo |
@@ -107,14 +107,14 @@ Dá para rodar quase tudo contra o **build local**: `npx astro build` (ou `npm r
 
 ### O que o GitHub faz sozinho
 
-Os testes rodáveis moram num repositório só: **`PrixBin14/qualidade-prixbin`** (público), montado em 04/12/2026.
+Os testes rodáveis moram num repositório só: **`prixebin/prixbin-qualidade`** (público), montado em 04/12/2026.
 Cada site **chama** esse workflow em vez de carregar a própria cópia dos scripts.
 
 | Onde | O que tem |
 |---|---|
-| `qualidade-prixbin/.github/workflows/site-estatico.yml` | o workflow reutilizável, com as verificações abaixo |
-| `qualidade-prixbin/scripts/` | `a11y-paginas.js`, `seo-paginas.js`, `extras-paginas.js`, `servidor.js`, `capturas.js` |
-| `qualidade-prixbin/README.md` | como ligar num site e as opções disponíveis |
+| `prixbin-qualidade/.github/workflows/site-estatico.yml` | o workflow reutilizável, com as verificações abaixo |
+| `prixbin-qualidade/scripts/` | `a11y-paginas.js`, `seo-paginas.js`, `extras-paginas.js`, `servidor.js`, `capturas.js` |
+| `prixbin-qualidade/README.md` | como ligar num site e as opções disponíveis |
 | no repositório de cada site | **só** `.github/workflows/qualidade.yml`, com ~22 linhas |
 
 O que ele confere a cada push na `main` e a cada PR: **A4, A3, A9, B1b, C1, C2, C7, C8, C9, C10, D5, D6, D7,
@@ -125,7 +125,7 @@ Para ligar num site novo, no repositório dele:
 ```yaml
 jobs:
   qualidade:
-    uses: PrixBin14/qualidade-prixbin/.github/workflows/site-estatico.yml@main
+    uses: prixebin/prixbin-qualidade/.github/workflows/site-estatico.yml@main
     with:
       paginas: "/,/contato/,/sobre/"
 ```
@@ -382,7 +382,7 @@ com a conta na Prix&Bin, não no cliente.
   (reprovação de contraste que não existia, e um "nenhuma violação" falso antes da correção);
   **regras de ouro 7 e 8** (conferir `pwd` antes de comando que apaga; desconfiar de teste verde sem medição).
   A seção "O que o GitHub faz sozinho" foi refeita: os testes rodáveis viraram o repositório central
-  **`PrixBin14/qualidade-prixbin`** e cada site agora chama o workflow em ~22 linhas.
+  **`prixebin/prixbin-qualidade`** e cada site agora chama o workflow em ~22 linhas.
   Resultado da rodada: 9 páginas sem violação no axe, SSL Labs A+, PageSpeed 98/100/100 no celular e
   99/100/100 no computador (SEO 69 nos dois, pelo `noindex` proposital de demonstração).
 - **v2 · 04/12/2026** — unificação dos três documentos num só. Camadas A–G mantidas e reorganizadas com
