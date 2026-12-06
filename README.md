@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   qualidade:
-    uses: PrixBin14/qualidade-prixbin/.github/workflows/site-estatico.yml@main
+    uses: prixebin/prixbin-qualidade/.github/workflows/site-estatico.yml@main
     with:
       paginas: "/,/contato/,/sobre/"
 ```
@@ -52,7 +52,7 @@ Só `paginas` é obrigatória. As outras têm padrão e você mexe quando o site
 ```yaml
 jobs:
   qualidade:
-    uses: PrixBin14/qualidade-prixbin/.github/workflows/site-estatico.yml@main
+    uses: prixebin/prixbin-qualidade/.github/workflows/site-estatico.yml@main
     with:
       paginas: "/,/contato/"
       comando-build: ""
