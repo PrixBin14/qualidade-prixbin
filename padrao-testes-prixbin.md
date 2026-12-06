@@ -61,7 +61,7 @@ export NODE_USE_ENV_PROXY=1         # sem isto o Node não passa pelo proxy da n
 Clone **completo** do repositório: `git fetch --unshallow` (o clone da nuvem vem raso e esconde o histórico).
 
 O domínio precisa estar em **Allowed domains** do ambiente da nuvem. Já liberados: `prixebin.com.br`,
-`www.prixebin.com.br`, `arfrioclimatizadores.com.br`, `api.ssllabs.com`, `securityheaders.com`.
+`www.prixebin.com.br`, `site-industria.com.br`, `api.ssllabs.com`, `securityheaders.com`.
 Para um cliente novo, pedir pelo card de aprovação. A nuvem só sai por **HTTPS**: teste de `http://` é no navegador.
 
 ### Os scripts
