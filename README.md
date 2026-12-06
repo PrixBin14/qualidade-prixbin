@@ -94,3 +94,7 @@ script? Rode o workflow à mão num site antes de considerar pronto.
 ---
 
 Desenvolvido por Prix&Bin Webdesign
+
+## Guias complementares
+
+- [`guias/blindagem-iframe-script-widgets.md`](guias/blindagem-iframe-script-widgets.md): boas praticas e testes para `iframe`, `script` e widgets embutidos (CSP, SRI, `sandbox`, `postMessage`). Complementa a camada B (seguranca) do padrao; use ao embutir widgets em sites de clientes.
